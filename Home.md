@@ -33,3 +33,15 @@ library(xlxsjars)
 
 **install xlxs library**
 install.packages("xlsxjars")
+
+**Read excel file and send it to a variable dat**
+`read.xlsx(file="gov_NGAP.xlsx",sheetIndex=1,colIndex=colIndx,startRow=18,endRow=23, header=TRUE)`
+
+**Send selected row and columns to a variable**
+rowIndex <- 18:23
+colIndx <- 7:15
+
+
+
+
+
