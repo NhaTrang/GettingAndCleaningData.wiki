@@ -24,3 +24,6 @@ Tidy data has one observation per row.
 Each tidy data table contains information about only one type of observation.
 Each variable in a tidy data set has been transformed to be interpretable.
 Tidy data has one variable per column.
+
+**Load xlxs file**
+library(xlxs)
