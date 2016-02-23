@@ -16,6 +16,6 @@ Welcome to the GettingAndCleaningData wiki!
 mydata <- read.csv("idaho_housing.csv")
 head(mydata)
 
-**Length of a file**
-length(idaho_housing$VAL[!is.na(idaho_housing$VAL) & idaho_housing$VAL==24])
+**Find data above one value = Length of a file**
+length(mydata$VAL[!is.na(mydata$VAL) & mydata$VAL==24])
 
