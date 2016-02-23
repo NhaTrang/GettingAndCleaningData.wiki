@@ -6,6 +6,23 @@ dat$Zip
 **Setting up a directory**
 `setwd("")`
 
+**Display the names of the column**
+names()
+
+**Find the reccurence of a number in a dataframe: Save the variable in a variable and use length**
+zipcode <- xpathSApply(rootNode,"//zipcode",xmlValue)
+length(zipcode[zipcode==21231])
+
+**Load the csv data into a dataframe**
+library(data.table)
+DT <- fread(input="fsspid.csv", sep=",")
+
+**Calculate the mean of a variable
+system.time(DT[,mean(pwgtp15),by=SEX])
+system.time(tapply(DT$pwgtp15,DT$SEX,mean))
+system.time(mean(DT$pwgtp15,by=DT$SEX))
+
+
 **Sending a url file in a variable**
 `fileURL <- "..."`
 
