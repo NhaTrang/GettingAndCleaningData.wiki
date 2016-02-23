@@ -28,5 +28,8 @@ Each tidy data table contains information about only one type of observation.
 Each variable in a tidy data set has been transformed to be interpretable.
 Tidy data has one variable per column.
 
-**Load xlxs file**
-library(xlxs)
+**Load xlxs library**
+library(xlxsjars)
+
+**install xlxs library**
+install.packages("xlsxjars")
