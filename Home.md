@@ -19,3 +19,8 @@ head(mydata)
 **Find data above one value = Length of a file**
 length(mydata$VAL[!is.na(mydata$VAL) & mydata$VAL==24])
 
+**Tidy data Principles **
+Tidy data has one observation per row.
+Each tidy data table contains information about only one type of observation.
+Each variable in a tidy data set has been transformed to be interpretable.
+Tidy data has one variable per column.
