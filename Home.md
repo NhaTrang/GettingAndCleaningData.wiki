@@ -1,5 +1,8 @@
 Welcome to the GettingAndCleaningData wiki!
 
+**Choose a column Zip from a variable dat**
+dat$Zip
+
 **Setting up a directory**
 `setwd("")`
 
@@ -8,6 +11,17 @@ Welcome to the GettingAndCleaningData wiki!
 
 **Download URL file on internet**
 `download.file(url=fileUrl,destfile="idaho_housing.csv",mode="w",method="curl")`
+
+**Loading packages**
+require(package)
+
+**work with xml files**
+fileUrl2 <- "http://d396qusza40orc.cloudfront.net/getdata/data/restaurants.xml"
+
+**Parse data and save it to a variable**
+doc <- xmlTreeParse(file=fileUrl2,useInternal=TRUE)
+rootNode <- xmlRoot(doc)
+xmlName(rootNode)
 
 **List Files**
 `list.files(".")`
