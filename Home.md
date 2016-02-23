@@ -12,3 +12,10 @@ Welcome to the GettingAndCleaningData wiki!
 **List Files**
 `list.files(".")`
 
+**Send csv file into variable**
+mydata <- read.csv("idaho_housing.csv")
+head(mydata)
+
+**Length of a file**
+length(idaho_housing$VAL[!is.na(idaho_housing$VAL) & idaho_housing$VAL==24])
+
