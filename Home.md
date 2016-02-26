@@ -73,6 +73,40 @@ rowIndex <- 18:23
 colIndx <- 7:15
 
 
+extract data, download data from html and copy them to a file
+
+f <- file.path(getwd(), "ss06hid.csv")
+download.file(url, f)
+dt <- data.table(read.csv(f))
+
+Extract data from a file and assign them to a variable
+agricultureLogical <- dt$ACR == 3 & dt$AGS == 6
+
+**download jpeg image**
+f <- file.path(getwd(), "jeff.jpg")
+download.file(url, f, mode = "wb")
+img <- readJPEG(f, native = TRUE)
+
+**Load data**
+dtGDP <- dtGDP[X != ""]
+dtGDP <- dtGDP[, list(X, X.1, X.3, X.4)]
+setnames(dtGDP, c("X", "X.1", "X.3", "X.4"), c("CountryCode", "rankingGDP", 
+    "Long.Name", "gdp"))
+
+**match data in fonction of data**
+  
+  dt <- merge(dtGDP, dtEd, all = TRUE, by = c("CountryCode"))
+  sum(!is.na(unique(dt$rankingGDP)))
+
+**Sort the data frame in descending order by GDP rank (so United States is last)**
+dt[order(rankingGDP, decreasing = TRUE), list(CountryCode, Long.Name.x, Long.Name.y, 
+    rankingGDP, gdp)][13]
+
+**What is the average GDP ranking for the "High income: OECD" and "High income: nonOECD" group?**
+dt[, mean(rankingGDP, na.rm = TRUE), by = Income.Group]
 
 
-
+**Cut the GDP ranking into 5 separate quantile groups. Make a table versus Income.Group. How many countries are Lower middle income but among the 38 nations with highest GDP?**
+breaks <- quantile(dt$rankingGDP, probs = seq(0, 1, 0.2), na.rm = TRUE)
+dt$quantileGDP <- cut(dt$rankingGDP, breaks = breaks)
+dt[Income.Group == "Lower middle income", .N, by = c("Income.Group", "quantileGDP")]
