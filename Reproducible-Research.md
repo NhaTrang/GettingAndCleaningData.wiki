@@ -23,7 +23,7 @@ Combine explanatory text and data analysis code in a single document.
 Transform the literate program into a human readable document.
 
 **Which of the following is required to implement a literate programming system?**
-A documentation language like LaTeX.
+A documentation language like LaTeX, a programming language like R
 
 **What is one way in which the knitr system differs from Sweave?**
 knitr allows for the use of markdown instead of LaTeX.
